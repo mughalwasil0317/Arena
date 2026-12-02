@@ -1,29 +1,28 @@
-const REQUIRED_ENV_KEYS = ['VITE_API_BASE_URL'] as const;
+type EnvKey = 'VITE_API_BASE_URL' | 'VITE_APP_NAME' | 'VITE_ENABLE_DEVTOOLS';
 
-function readEnv(key: (typeof REQUIRED_ENV_KEYS)[number] | 'VITE_APP_NAME' | 'VITE_ENABLE_DEVTOOLS'): string {
+function readEnv(key: EnvKey): string {
   const value = import.meta.env[key];
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function assertHttpsInProduction(url: string): void {
+function resolveApiBaseUrl(): string {
+  const configured = readEnv('VITE_API_BASE_URL');
+  if (configured) return configured;
+
+  // Landing site can boot without a backend; relative /api is a safe prod default.
+  return import.meta.env.PROD ? '/api' : 'http://localhost:3000/api';
+}
+
+function assertSafeApiBaseUrl(url: string): void {
   if (!import.meta.env.PROD) return;
-  if (!url.startsWith('https://')) {
-    throw new Error('VITE_API_BASE_URL must use HTTPS in production.');
+  if (url.startsWith('/') || url.startsWith('https://')) return;
+  if (url.startsWith('http://')) {
+    throw new Error('VITE_API_BASE_URL must use HTTPS (or a relative /api path) in production.');
   }
 }
 
-function validateRequiredEnv(): void {
-  for (const key of REQUIRED_ENV_KEYS) {
-    if (!readEnv(key)) {
-      throw new Error(`Missing required environment variable: ${key}`);
-    }
-  }
-}
-
-validateRequiredEnv();
-
-const apiBaseUrl = readEnv('VITE_API_BASE_URL');
-assertHttpsInProduction(apiBaseUrl);
+const apiBaseUrl = resolveApiBaseUrl();
+assertSafeApiBaseUrl(apiBaseUrl);
 
 export const env = {
   appName: readEnv('VITE_APP_NAME') || 'Arena 51',
