@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Brand palette — main: #93201D, #D52D13, #FF8329 | secondary: #EF644E, #FFA96B */
+  --color-arena-bg: #050505;
+  --color-arena-surface: #0f0a09;
+  --color-arena-panel: #160e0c;
+  --color-arena-border: #3a1a16;
+  --color-arena-muted: #9ca3af;
+  --color-arena-neon: #ff8329;
+  --color-arena-neon-dim: #d52d13;
+  --color-arena-brand-deep: #93201d;
+  --color-arena-brand-coral: #ef644e;
+  --color-arena-brand-peach: #ffa96b;
+  --color-arena-purple: #7c3aed;
+  --font-display: 'Orbitron', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Rajdhani', ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+/* Sticky header clearance for in-page section jumps */
+section[id],
+footer[id] {
+  scroll-margin-top: 96px;
+}
+
+@media (min-width: 768px) {
+  section[id],
+  footer[id] {
+    scroll-margin-top: 120px;
+  }
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  overflow-x: clip;
+  background: var(--color-arena-bg);
+  color: #f8fafc;
+  font-family: var(--font-body);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-arena-neon) 35%, transparent);
+  color: #fff;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+.noise-overlay {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: soft-light;
+}
+
+.text-glow {
+  text-shadow: 0 0 18px color-mix(in srgb, var(--color-arena-neon) 55%, transparent);
+}
+
+.neon-border {
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--color-arena-neon) 35%, transparent),
+    0 0 24px color-mix(in srgb, var(--color-arena-neon) 12%, transparent);
+}
+
+/* Official Arena 51 marks — black plate drops out on dark UI */
+.arena-logo-img {
+  mix-blend-mode: screen;
+  filter: drop-shadow(0 0 14px color-mix(in srgb, var(--color-arena-neon) 35%, transparent));
+  image-rendering: auto;
+}
+
+/*
+  Recolor baked neon-green photo assets toward brand orange/red.
+  Lime (~100°) → orange (#FF8329 ~28°) ≈ hue-rotate(-85deg).
+  Do NOT set position here — it would override Tailwind absolute/relative.
+*/
+.arena-media-theme {
+  max-width: 100%;
+  filter: hue-rotate(-85deg) saturate(1.2) brightness(1.03) contrast(1.04);
+}
+
+.arena-media-frame {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.arena-media-frame::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-arena-neon-dim) 28%, transparent),
+      color-mix(in srgb, var(--color-arena-neon) 14%, transparent) 42%,
+      transparent 72%
+    );
+  mix-blend-mode: soft-light;
+  opacity: 0.85;
+}
+
+/* Neon shaded section edge — alternate forward / reverse bloom */
+.section-edge-glow {
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  z-index: 5;
+  height: 1px;
+}
+
+.section-edge-glow--bottom {
+  bottom: 0;
+}
+
+.section-edge-glow--top {
+  top: 0;
+}
+
+.section-edge-glow__line {
+  position: absolute;
+  inset: 0;
+  height: 1px;
+}
+
+.section-edge-glow--forward .section-edge-glow__line {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-arena-neon) 55%, transparent) 28%,
+    color-mix(in srgb, var(--color-arena-neon) 75%, transparent) 50%,
+    color-mix(in srgb, var(--color-arena-neon) 35%, transparent) 72%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-arena-neon) 40%, transparent);
+}
+
+.section-edge-glow--reverse .section-edge-glow__line {
+  background: linear-gradient(
+    270deg,
+    transparent 0%,
+    color-mix(in srgb, var(--color-arena-neon) 55%, transparent) 28%,
+    color-mix(in srgb, var(--color-arena-neon) 75%, transparent) 50%,
+    color-mix(in srgb, var(--color-arena-neon) 35%, transparent) 72%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px color-mix(in srgb, var(--color-arena-neon) 40%, transparent);
+}
+
+.section-edge-glow__bloom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 56px;
+  opacity: 0.9;
+}
+
+.section-edge-glow--bottom .section-edge-glow__bloom {
+  bottom: 0;
+  transform: translateY(45%);
+}
+
+.section-edge-glow--top .section-edge-glow__bloom {
+  top: 0;
+  transform: translateY(-45%);
+}
+
+.section-edge-glow--forward .section-edge-glow__bloom {
+  background: radial-gradient(
+    ellipse 55% 100% at 28% 50%,
+    color-mix(in srgb, var(--color-arena-neon) 28%, transparent),
+    transparent 70%
+  );
+}
+
+.section-edge-glow--reverse .section-edge-glow__bloom {
+  background: radial-gradient(
+    ellipse 55% 100% at 72% 50%,
+    color-mix(in srgb, var(--color-arena-neon) 28%, transparent),
+    transparent 70%
+  );
+}

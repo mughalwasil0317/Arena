@@ -1,0 +1,58 @@
+import type { CommunityEventItem } from '../types';
+
+export const COMMUNITY_EVENTS: CommunityEventItem[] = [
+  {
+    id: 'cs2-friday',
+    title: 'CS2 Friday Showdown',
+    game: 'CS2',
+    date: 'Fri · Every week',
+    time: '9:00 PM',
+    prize: 'Rs. 10,000 pool',
+    kind: 'tournament',
+  },
+  {
+    id: 'valorant-cup',
+    title: 'Valorant Arena Cup',
+    game: 'Valorant',
+    date: 'Sat · Monthly',
+    time: '8:00 PM',
+    prize: 'Rs. 15,000 pool',
+    kind: 'tournament',
+  },
+  {
+    id: 'fifa-night',
+    title: 'FIFA Night League',
+    game: 'FIFA',
+    date: 'Sun · Bi-weekly',
+    time: '7:00 PM',
+    prize: 'Rs. 5,000 pool',
+    kind: 'tournament',
+  },
+  {
+    id: 'squad-finder',
+    title: 'Squad Finder Session',
+    game: 'Open lobby',
+    date: 'Wed · Weekly',
+    time: '6:00 PM',
+    prize: 'Team matchmaking',
+    kind: 'squad',
+  },
+  {
+    id: 'newbie-night',
+    title: 'Newbie Community Night',
+    game: 'Mixed titles',
+    date: 'Thu · Weekly',
+    time: '5:00 PM',
+    prize: 'Free drink for first timers',
+    kind: 'community',
+  },
+  {
+    id: 'watch-party',
+    title: 'Major Watch Party',
+    game: 'Esports streams',
+    date: 'On big match days',
+    time: 'Broadcast time',
+    prize: 'Screen + snacks',
+    kind: 'community',
+  },
+];
