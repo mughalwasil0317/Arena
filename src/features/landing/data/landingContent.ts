@@ -15,7 +15,7 @@ export const BRAND = {
   name: 'ARENA 51',
   tagline: 'PLAY / COMPETE / CONNECT',
   location: 'Hyderabad, Sindh',
-  hours: 'Open Daily 10:00 AM – 2:00 AM',
+  hours: 'Open Daily 12:00 PM – 2:00 AM',
   address:
     'Abdullah Mall Road, Abdullah Sports City, Qasimabad, Hyderabad, Pakistan',
 } as const;
