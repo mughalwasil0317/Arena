@@ -1,33 +1,37 @@
-const REQUIRED_ENV_KEYS = ['VITE_API_BASE_URL'] as const;
+type EnvKey = 'VITE_API_BASE_URL' | 'VITE_APP_NAME' | 'VITE_ENABLE_DEVTOOLS';
 
-function readEnv(key: (typeof REQUIRED_ENV_KEYS)[number] | 'VITE_APP_NAME' | 'VITE_ENABLE_DEVTOOLS'): string {
+const DEFAULT_API_BASE_URL = '/api';
+
+function readEnv(key: EnvKey): string {
   const value = import.meta.env[key];
   return typeof value === 'string' ? value.trim() : '';
 }
 
-function assertHttpsInProduction(url: string): void {
-  if (!import.meta.env.PROD) return;
-  if (!url.startsWith('https://')) {
-    throw new Error('VITE_API_BASE_URL must use HTTPS in production.');
+/**
+ * Resolves the API base URL without ever throwing. A missing or insecure value
+ * must not crash the whole app at startup (that renders a blank screen) —
+ * only API-backed features should be affected.
+ */
+function resolveApiBaseUrl(): string {
+  const url = readEnv('VITE_API_BASE_URL');
+
+  if (!url) {
+    console.warn(
+      `VITE_API_BASE_URL is not set; falling back to "${DEFAULT_API_BASE_URL}". API-backed features may not work.`,
+    );
+    return DEFAULT_API_BASE_URL;
   }
-}
 
-function validateRequiredEnv(): void {
-  for (const key of REQUIRED_ENV_KEYS) {
-    if (!readEnv(key)) {
-      throw new Error(`Missing required environment variable: ${key}`);
-    }
+  if (import.meta.env.PROD && /^http:\/\//i.test(url)) {
+    console.warn('VITE_API_BASE_URL should use HTTPS in production.');
   }
+
+  return url;
 }
-
-validateRequiredEnv();
-
-const apiBaseUrl = readEnv('VITE_API_BASE_URL');
-assertHttpsInProduction(apiBaseUrl);
 
 export const env = {
   appName: readEnv('VITE_APP_NAME') || 'Arena 51',
-  apiBaseUrl,
+  apiBaseUrl: resolveApiBaseUrl(),
   enableDevtools: readEnv('VITE_ENABLE_DEVTOOLS') === 'true' && !import.meta.env.PROD,
   isProd: import.meta.env.PROD,
   isDev: import.meta.env.DEV,
